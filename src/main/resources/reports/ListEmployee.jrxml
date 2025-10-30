@@ -1,0 +1,153 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="ListEmployee" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="79501b4d-8dfa-4db8-8ef0-fe6c4284b890">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle backcolor="#FBFDFF">
+			<conditionExpression><![CDATA[Boolean.valueOf($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<style name="BaseText" fontName="DejaVu Sans" pdfEncoding="Identity-H" pdfEmbedded="true"/>
+	<dataset name="employees" uuid="94a9dfab-3cd6-4cdf-8a68-e778cd2ea6e8">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BEAN_DATA_ADAPTOR"/>
+		<query language="sql"><![CDATA[]]></query>
+		<field name="id" class="java.lang.Long"/>
+		<field name="firstName" class="java.lang.String"/>
+		<field name="lastName" class="java.lang.String"/>
+		<field name="email" class="java.lang.String"/>
+		<variable name="countNumber" calculation="Count" class="java.lang.Integer">
+			<expression><![CDATA[$F{id}]]></expression>
+		</variable>
+	</dataset>
+	<parameter name="TABLE_DATA_SOURCE" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="subject" class="java.lang.String"/>
+	<parameter name="date" class="java.util.Date"/>
+	<query language="sql"><![CDATA[]]></query>
+	<background splitType="Stretch"/>
+	<detail>
+		<band height="400" splitType="Stretch">
+			<element kind="staticText" uuid="aa257bd2-94eb-4180-bda8-6e2b7983baa2" x="0" y="0" width="559" height="50" forecolor="#1748FC" fontName="Arial" fontSize="30.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[EMPLOYEES REPORT]]></text>
+			</element>
+			<element kind="staticText" uuid="18aa08a5-8b6b-4e88-a94d-3940e21a1061" x="10" y="50" width="79" height="20" fontName="Arial" fontSize="16.0">
+				<text><![CDATA[Subject : ]]></text>
+			</element>
+			<element kind="line" uuid="f47efbdc-2620-4f06-ac42-f49948dbe00e" x="10" y="70" width="520" height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="staticText" uuid="f46a3690-9978-4769-8388-47c8b4fa3e14" x="10" y="90" width="79" height="20" fontName="Arial" fontSize="16.0">
+				<text><![CDATA[Date : ]]></text>
+			</element>
+			<element kind="textField" uuid="faa730eb-6770-4e2b-bcb5-81887089ca95" x="90" y="50" width="440" height="20">
+				<expression><![CDATA[$P{subject}]]></expression>
+			</element>
+			<element kind="textField" uuid="598f96bb-fd2d-4164-9d3b-1fa91451e605" x="90" y="90" width="440" height="20">
+				<expression><![CDATA[$P{date}]]></expression>
+			</element>
+			<element kind="component" uuid="c14c8448-24df-4d3f-a5fb-25c4944caec8" x="-1" y="130" width="560" height="269">
+				<component kind="table">
+					<datasetRun uuid="24ec448c-0cb3-4dc3-ac2b-94c5677df1dd" subDataset="employees">
+						<dataSourceExpression><![CDATA[$P{TABLE_DATA_SOURCE}]]></dataSourceExpression>
+					</datasetRun>
+					<column kind="single" uuid="d66e9074-ffc8-401a-a219-1220ffe675cc" width="100">
+						<tableFooter height="30" rowSpan="1" style="Table_TH"/>
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="b135f1c8-9175-4818-9e0b-dee283efb82d" x="0" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[ID]]></text>
+							</element>
+						</columnHeader>
+						<columnFooter height="30" rowSpan="1" style="Table_CH"/>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="62babbd7-4812-4c99-896c-b0548254c6e7" x="0" y="0" width="100" height="30" linkType="None" linkTarget="Self" pdfEmbedded="true" vTextAlign="Middle" style="BaseText">
+								<expression><![CDATA[$F{id}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+					</column>
+					<column kind="single" uuid="88faeb74-8c9a-46a8-9462-d30b81ec5a73" width="110">
+						<tableFooter height="30" rowSpan="1" style="Table_TH"/>
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="02c0f2fc-a42d-4c58-93d7-9bf533dcc55a" x="0" y="0" width="110" height="30" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[First Name]]></text>
+							</element>
+						</columnHeader>
+						<columnFooter height="30" rowSpan="1" style="Table_CH"/>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="def261f0-131f-4547-8c88-d4084e0c809d" x="0" y="0" width="110" height="30" vTextAlign="Middle" style="BaseText">
+								<expression><![CDATA[$F{firstName}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+					</column>
+					<column kind="single" uuid="0936d766-d3f0-4238-ac27-ec37da959fd5" width="120">
+						<tableFooter height="30" rowSpan="1" style="Table_TH"/>
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="baef2e6d-0162-4332-a6eb-44a324281078" x="0" y="0" width="120" height="30" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[Last Name]]></text>
+							</element>
+						</columnHeader>
+						<columnFooter height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="47dd4012-8237-424e-8a97-4000810b15d8" x="0" y="0" width="120" height="30" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[TOTAL]]></text>
+							</element>
+						</columnFooter>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="f8d7b787-7881-4973-be32-e67fec4568e1" x="0" y="0" width="120" height="30" vTextAlign="Middle" style="BaseText">
+								<expression><![CDATA[$F{lastName}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+					</column>
+					<column kind="single" uuid="8c82d80c-f248-4f11-aeca-fa0d679ba585" width="230">
+						<tableFooter height="30" rowSpan="1" style="Table_TH"/>
+						<columnHeader height="30" rowSpan="1" style="Table_CH">
+							<element kind="staticText" uuid="c2a31c09-595a-4af9-94f7-c9b8d20eb941" x="0" y="0" width="230" height="30" hTextAlign="Center" vTextAlign="Middle">
+								<text><![CDATA[Email]]></text>
+							</element>
+						</columnHeader>
+						<columnFooter height="30" rowSpan="1" style="Table_CH">
+							<element kind="textField" uuid="b3d25610-6c06-43f9-9d46-7acb87f906a9" x="0" y="0" width="230" height="30" hTextAlign="Left" vTextAlign="Middle">
+								<expression><![CDATA[$V{countNumber}]]></expression>
+							</element>
+						</columnFooter>
+						<detailCell height="30" style="Table_TD">
+							<element kind="textField" uuid="d0f2da16-ba70-4633-b2b5-27997c8f1556" x="0" y="0" width="230" height="30" linkTarget="Self" pdfEmbedded="true" vTextAlign="Middle" style="BaseText">
+								<expression><![CDATA[$F{email}]]></expression>
+							</element>
+						</detailCell>
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+					</column>
+				</component>
+				<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+				<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+				<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+				<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+</jasperReport>

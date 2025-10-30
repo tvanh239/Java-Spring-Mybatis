@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.vietanh.emp.repository.EmployeeRepository">
+    <resultMap id="EmployeeMap" type="com.vietanh.emp.entity.Employee">
+	    <id property="id" column="id"/>
+	    <result property="firstName" column="first_name"/>
+	    <result property="lastName" column="last_name"/>
+	    <result property="email" column="email"/>
+  	</resultMap>
+    <!-- 1. Lấy toàn bộ -->
+	  <select id="findAll" resultMap="EmployeeMap">
+	    SELECT * FROM employees
+	  </select>
+	
+	  <!-- 2. Lấy theo ID -->
+	  <select id="findById" parameterType="long" resultMap="EmployeeMap">
+	    SELECT * FROM employees WHERE id = #{id}
+	  </select>
+	
+	  <!-- 3. Xoá -->
+	  <delete id="deleteById" parameterType="long">
+	    DELETE FROM employees WHERE id = #{id}
+	  </delete>
+	
+	  <!-- 4. Thêm -->
+	  <insert id="insert" parameterType="com.vietanh.emp.entity.Employee" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+	    INSERT INTO employees(first_name, last_name, email)
+	    VALUES (#{firstName}, #{lastName}, #{email})
+	  </insert>
+	
+	  <!-- 5. Cập nhật -->
+	  <update id="update" parameterType="com.vietanh.emp.entity.Employee">
+	    UPDATE employees
+	    SET first_name = #{firstName},
+	        last_name = #{lastName},
+	        email = #{email}
+	    WHERE id = #{id}
+	  </update>
+	
+	  <!-- 6. Phân trang -->
+	  <select id="findPage" resultMap="EmployeeMap">
+	    SELECT * FROM employees ORDER BY id LIMIT #{limit} OFFSET #{offset}
+	  </select>
+	
+	  <!-- 7. Đếm tổng -->
+	  <select id="countAll" resultType="long">
+	    SELECT COUNT(*) FROM employees
+	  </select>
+	
+	  <!-- 8. Tìm kiếm phân trang -->
+	  <select id="searchPage" resultMap="EmployeeMap">
+	    SELECT id, first_name, last_name, email
+	    FROM employees
+	    WHERE LOWER(first_name) LIKE #{kw}
+	       OR LOWER(last_name) LIKE #{kw}
+	       OR LOWER(email) LIKE #{kw}
+	       OR CAST(id AS TEXT) LIKE #{kw}
+	    ORDER BY id
+	    LIMIT #{limit} OFFSET #{offset}
+	  </select>
+	
+	  <!-- 9. Đếm kết quả tìm kiếm -->
+	  <select id="countSearch" resultType="long">
+	    SELECT COUNT(*)
+	    FROM employees
+	    WHERE LOWER(first_name) LIKE #{kw}
+	       OR LOWER(last_name) LIKE #{kw}
+	       OR LOWER(email) LIKE #{kw}
+	       OR CAST(id AS TEXT) LIKE #{kw}
+	  </select>
+</mapper>

@@ -1,0 +1,46 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="report" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8fc57d98-da51-42cc-a0fc-6e1754d60ae5">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="firstName" forPrompting="false" class="java.lang.String"/>
+	<parameter name="lastName" forPrompting="false" class="java.lang.String"/>
+	<parameter name="email" forPrompting="false" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<detail>
+		<band height="391" splitType="Stretch">
+			<element kind="staticText" uuid="25d7d9f5-aa6b-4393-9623-1c96cb4f6b3f" x="80" y="0" width="390" height="70" fontSize="42.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Company Report ]]></text>
+			</element>
+			<element kind="staticText" uuid="55dfec82-e2d4-4f56-b1a8-5e90270e33b3" x="10" y="190" width="121" height="20" fontSize="14.0">
+				<text><![CDATA[First Name : ]]></text>
+			</element>
+			<element kind="staticText" uuid="b6aae017-f7bb-4929-adf8-b7d47df6cdd7" x="280" y="190" width="121" height="20" fontSize="14.0">
+				<text><![CDATA[Last Name : ]]></text>
+			</element>
+			<element kind="staticText" uuid="e7d863b3-daaa-4b4f-9cc7-b4157f926eae" x="10" y="240" width="121" height="20" fontSize="14.0">
+				<text><![CDATA[Email : ]]></text>
+			</element>
+			<element kind="line" uuid="ba9d745f-5ce8-436c-9e47-617f05128938" x="10" y="260" width="251" height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="line" uuid="fee34157-5c6a-4e80-a4a1-67f6c3a2a06a" x="280" y="210" width="251" height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="line" uuid="9afb34e3-8b61-46fc-9b6f-5a077fb069d4" x="15" y="215" width="251" height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="16662940-57f5-48cb-95db-b39fdc5428e4" x="140" y="190" width="131" height="21" fontName="Arial">
+				<expression><![CDATA[$P{firstName}]]></expression>
+			</element>
+			<element kind="textField" uuid="e6040041-5a8b-4b6e-a17b-24d0b63d87fd" x="140" y="239" width="131" height="21" fontName="Arial">
+				<expression><![CDATA[$P{email}]]></expression>
+			</element>
+			<element kind="textField" uuid="0a800200-5542-4f80-9756-6aa78984e4e4" x="400" y="190" width="131" height="21" fontName="Arial">
+				<expression><![CDATA[$P{lastName}]]></expression>
+			</element>
+			<element kind="image" uuid="2023523c-cd46-4580-98ee-df8f58d09afe" x="210" y="60" width="130" height="115">
+				<expression><![CDATA["https://phatxit.net/wp-content/uploads/2024/03/FPT-JAPAN.png"]]></expression>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+</jasperReport>
